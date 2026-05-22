@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>個人店からエンタメ施設へ。 — ひとり起業ロードマップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --bg-2: #F2F1EC;
+    --ink: #14161A;
+    --ink-2: #3A3D44;
+    --ink-3: #6B6E76;
+    --line: #E5E3DC;
+    --line-2: #D7D4CA;
+    --blue: #1E3A8A;
+    --blue-soft: #DDE4F4;
+    --emerald: #10B981;
+    --emerald-soft: #D6F1E5;
+    --amber: #C8893A;
+  }
+  html.dark {
+    --bg: #0D0F12;
+    --bg-2: #15181D;
+    --ink: #F4F2EC;
+    --ink-2: #C2C5CC;
+    --ink-3: #8A8D95;
+    --line: #25282E;
+    --line-2: #353941;
+    --blue: #6E8FE6;
+    --blue-soft: #1B2240;
+    --emerald: #2BD49C;
+    --emerald-soft: #0F2B22;
+  }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Zen Kaku Gothic New", "Noto Sans JP", "Inter", -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    font-feature-settings: "palt" 1;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  .num, .mono { font-family: "Inter", "JetBrains Mono", monospace; font-feature-settings: "tnum" 1, "lnum" 1; }
+  .eyebrow { font-family: "Inter", monospace; font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
+  ::selection { background: var(--blue); color: #fff; }
+
+  /* fade reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s cubic-bezier(.2,.6,.2,1), transform .9s cubic-bezier(.2,.6,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; }
+  .reveal.d4 { transition-delay: .32s; }
+  .reveal.d5 { transition-delay: .40s; }
+
+  /* page container */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+  /* section header */
+  .sec-num { font-family: "Inter", monospace; font-weight: 700; color: var(--ink-3); font-size: 12px; letter-spacing: .12em; }
+  .sec-title { font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif; font-weight: 900; font-size: clamp(28px, 4vw, 44px); line-height: 1.2; letter-spacing: -0.01em; margin: 12px 0 6px; }
+  .sec-sub { color: var(--ink-3); font-size: 15px; max-width: 56ch; }
+
+  /* dot bg */
+  .dot-bg {
+    background-image: radial-gradient(circle, var(--line-2) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: inherit; font-weight: 700; font-size: 15px;
+    cursor: pointer; text-decoration: none;
+    transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { background: var(--blue); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+  .btn-ghost:hover { background: var(--bg-2); }
+
+  /* card */
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .card.elev { box-shadow: 0 1px 0 var(--line), 0 12px 30px -22px rgba(20,22,26,.15); }
+  .card:hover { border-color: var(--line-2); }
+
+  /* hide scrollbar but allow scroll */
+  .no-bar::-webkit-scrollbar { display: none; }
+
+  /* print */
+  @media print {
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .no-print { display: none !important; }
+    body { background: white; color: black; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="parts.jsx"></script>
+<script type="text/babel" src="sec-hero.jsx"></script>
+<script type="text/babel" src="sec-why-product.jsx"></script>
+<script type="text/babel" src="sec-roadmap-chart.jsx"></script>
+<script type="text/babel" src="sec-bottom.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
